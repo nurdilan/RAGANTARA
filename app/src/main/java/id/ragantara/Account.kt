@@ -38,7 +38,7 @@ fun Account() {
                 OutlinedButton({ run { cloud.upload(Store.saved(ctx.filesDir).toList()); done } }, enabled = !busy) {
                     Text(stringResource(R.string.upload))
                 }
-                TextButton({ cloud.signOut(); signedIn = false }, enabled = !busy) { Text(stringResource(R.string.sign_out)) }
+                TextButton({ cloud.signOut(Store.saved(ctx.filesDir).toList()); signedIn = false }, enabled = !busy) { Text(stringResource(R.string.sign_out)) }
             }
         } else {
             OutlinedTextField(email, { email = it }, Modifier.fillMaxWidth(), label = { Text("Email") }, singleLine = true)
