@@ -22,16 +22,29 @@ fun stats(points: List<Point>): Stats {
     var meters = 0.0
     var moving = 0L
     var anchor: Point? = null
+    var suspect: Point? = null   // titik terakhir yang ditolak sebagai lompatan
     val out = FloatArray(1)
+    fun meters(x: Point, y: Point): Float {
+        Location.distanceBetween(x.lat, x.lng, y.lat, y.lng, out)
+        return out[0]
+    }
     for (p in points) {
         if (p.accuracy > 25f) continue
         val a = anchor
         if (a == null || a.segment != p.segment) { anchor = p; continue }
-        Location.distanceBetween(a.lat, a.lng, p.lat, p.lng, out)
-        val d = out[0]
+        val d = meters(a, p)
         val s = (p.time - a.time) / 1000.0
-        if (d < 3f || s <= 0) continue          // jitter saat diam
-        if (d / s > 25) continue                // lompatan GPS
+        if (d < 3f || s <= 0) { suspect = null; continue }  // jitter saat diam
+        if (d / s > 25) {                       // lompatan GPS
+            val q = suspect
+            // dua titik yang saling cocok berarti acuannya yang salah
+            if (q != null && q.segment == p.segment && p.time > q.time && meters(q, p) / ((p.time - q.time) / 1000.0) <= 25) {
+                anchor = p
+                suspect = null
+            } else suspect = p
+            continue
+        }
+        suspect = null
         meters += d
         if (d / s > 0.5) moving += p.time - a.time  // auto-pause sederhana
         anchor = p
