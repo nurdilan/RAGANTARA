@@ -52,7 +52,19 @@ class Cloud(context: Context) {
         return true
     }
 
-    fun signOut() = prefs.edit().clear().apply()
+    // pemilik tiap berkas rekaman; sengaja tidak dihapus saat keluar
+    private val owners = context.getSharedPreferences("owners", Context.MODE_PRIVATE)
+
+    private fun claim(files: List<File>, user: String) {
+        val edit = owners.edit()
+        files.filter { !owners.contains(it.name) }.forEach { edit.putString(it.name, user) }
+        edit.apply()
+    }
+
+    fun signOut(saved: List<File>) {
+        prefs.getString("user", null)?.let { claim(saved, it) }
+        prefs.edit().clear().apply()
+    }
 
     private fun refresh() = keep(JSONObject(post("/auth/v1/token?grant_type=refresh_token",
         JSONObject().put("refresh_token", prefs.getString("refresh", "")).toString())))
@@ -63,7 +75,8 @@ class Cloud(context: Context) {
         val token = prefs.getString("access", null)
         val user = prefs.getString("user", null)!!
         val ignore = "resolution=ignore-duplicates,return=minimal"
-        for (f in files) {
+        claim(files, user)
+        for (f in files.filter { owners.getString(it.name, null) == user }) {
             val pts = Store.read(f)
             if (pts.isEmpty()) continue
             val s = stats(pts)
