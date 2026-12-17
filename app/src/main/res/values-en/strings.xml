@@ -1,0 +1,26 @@
+<resources>
+    <string name="start">Start recording</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="finish">Finish</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="cancel">Cancel</string>
+    <string name="recording">Recording</string>
+    <string name="paused">Paused</string>
+    <string name="distance">Distance (km)</string>
+    <string name="time">Moving time</string>
+    <string name="pace">Pace (/km)</string>
+    <string name="empty">No activities yet. Record your first.</string>
+    <string name="need_gps">Allow precise location to record an activity.</string>
+    <string name="waiting">Looking for GPS. Try an open area.</string>
+    <string name="discard_ask">Discard this recording? This cannot be undone.</string>
+    <string name="unfinished">You have an unsaved recording.</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_up">Sign up</string>
+    <string name="sign_out">Sign out</string>
+    <string name="upload">Upload to cloud</string>
+    <string name="done">Uploaded.</string>
+    <string name="check_email">Check your email to confirm, then sign in.</string>
+</resources>

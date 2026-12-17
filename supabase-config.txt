@@ -1,0 +1,2 @@
+SUPABASE_URL=https://eajkgujawodzfkuszoip.supabase.co
+SUPABASE_KEY=sb_publishable_CFppp4rfzGOa4xkEew0_2Q_8-MJcftz

@@ -1,0 +1,26 @@
+<resources>
+    <string name="start">Mulai rekam</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="finish">Selesai</string>
+    <string name="save">Simpan</string>
+    <string name="discard">Buang</string>
+    <string name="cancel">Batal</string>
+    <string name="recording">Sedang merekam</string>
+    <string name="paused">Dijeda</string>
+    <string name="distance">Jarak (km)</string>
+    <string name="time">Waktu bergerak</string>
+    <string name="pace">Pace (/km)</string>
+    <string name="empty">Belum ada aktivitas. Rekam yang pertama.</string>
+    <string name="need_gps">Izinkan lokasi akurat agar aktivitas bisa direkam.</string>
+    <string name="waiting">Mencari sinyal GPS. Coba di area terbuka.</string>
+    <string name="discard_ask">Buang rekaman ini? Tidak bisa dikembalikan.</string>
+    <string name="unfinished">Ada rekaman yang belum disimpan.</string>
+    <string name="password">Kata sandi</string>
+    <string name="sign_in">Masuk</string>
+    <string name="sign_up">Daftar</string>
+    <string name="sign_out">Keluar</string>
+    <string name="upload">Unggah ke cloud</string>
+    <string name="done">Terunggah.</string>
+    <string name="check_email">Cek email untuk konfirmasi, lalu masuk.</string>
+</resources>
